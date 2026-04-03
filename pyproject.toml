@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "py-otel-observability"
+version = "0.1.0"
+description = "Pure OpenTelemetry observability for Python services (OTLP/gRPC)"
+requires-python = ">=3.9"
+dependencies = [
+    "opentelemetry-api>=1.22",
+    "opentelemetry-sdk>=1.22",
+    "opentelemetry-exporter-otlp-proto-grpc>=1.22",
+    "opentelemetry-instrumentation>=0.43b0",
+    "opentelemetry-instrumentation-logging>=0.43b0",
+    "psutil>=5.9",
+]
+
+[project.optional-dependencies]
+fastapi = [
+    "fastapi",
+    "opentelemetry-instrumentation-fastapi>=0.43b0",
+]
+flask = [
+    "flask",
+    "opentelemetry-instrumentation-flask>=0.43b0",
+]
+requests = [
+    "opentelemetry-instrumentation-requests>=0.43b0",
+]
+all = [
+    "py-otel-observability[fastapi,flask,requests]",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
